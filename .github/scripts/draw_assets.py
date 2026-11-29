@@ -331,9 +331,9 @@ PROJECTS = [
     ('rupeeradar', 'RupeeRadar', ('Built By Me', SAGE), 'Android App · P2P Rate Widget',
      ['The real Binance P2P USDT/LKR rate on your home screen,', 'with trend charts, rate alerts and a currency converter.'],
      ['Kotlin', 'Jetpack Compose', 'Glance']),
-    ('telegram-mcp', 'Telegram MCP', ('Contributor', SKY), 'MCP Server · iddhi-sulakshana',
-     ['Lets Claude use your Telegram through one always-on', 'daemon, shared by every session. Sends only what you allow.'],
-     ['TypeScript', 'Bun', 'MCP']),
+    ('mergio', 'Mergio', ('Built By Me', ROSE), 'Desktop & Android App · Streaming',
+     ['Every live chat in one OBS overlay: YouTube, Twitch, Kick,', 'TikTok and Facebook, with animated alerts and goals.'],
+     ['Node.js', 'JavaScript', 'OBS', 'Android']),
     ('kv', 'LLM Key Vault', ('Contributor', LILAC), 'MCP Server · DFanso',
      ['A local secrets broker for AI agents: they use your API', 'keys and database logins without ever seeing them.'],
      ['Rust', 'MCP', 'Postgres', 'Redis']),
@@ -353,11 +353,13 @@ def app_icon(key, s):
         with open(os.path.join(PROJECT_ICONS, 'rupeeradar.png'), 'rb') as f:
             data = base64.b64encode(f.read()).decode()
         out += f'<image width="{s}" height="{s}" href="data:image/png;base64,{data}"/>'
-    elif key == 'telegram-mcp':
-        with open(os.path.join(PROJECT_ICONS, 'telegram-mcp.svg'), encoding='utf-8') as f:
-            plane = re.search(r'<path [^>]*/>', f.read()).group(0).replace('#1B92D1', '#fff')
-        out += (f'<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41b4e6"/><stop offset="1" stop-color="#1b92d1"/></linearGradient>'
-                f'{tile} fill="url(#tg)"/><svg x="{s * .2:.1f}" y="{s * .22:.1f}" width="{s * .58:.1f}" height="{s * .58:.1f}" viewBox="0 0 100 100">{plane}</svg>')
+    elif key == 'mergio':
+        # Mergio's ribbon M (transparent in its repo) on the app's own dark violet tile.
+        with open(os.path.join(PROJECT_ICONS, 'mergio.svg'), encoding='utf-8') as f:
+            inner = re.sub(r'^.*?<svg[^>]*>|</svg>\s*$', '', f.read(), flags=re.S)
+        inner = re.sub(r'<title>.*?</title>', '', inner, flags=re.S)
+        out += (f'<linearGradient id="mgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1238"/><stop offset="1" stop-color="#0e0820"/></linearGradient>'
+                f'{tile} fill="url(#mgbg)"/><svg x="{s * .12:.1f}" y="{s * .1:.1f}" width="{s * .76:.1f}" height="{s * .76:.1f}" viewBox="0 0 528 528">{inner}</svg>')
     else:
         with open(os.path.join(PROJECT_ICONS, f'{key}.svg'), encoding='utf-8') as f:
             inner = re.sub(r'^.*?<svg[^>]*>|</svg>\s*$', '', f.read(), flags=re.S)

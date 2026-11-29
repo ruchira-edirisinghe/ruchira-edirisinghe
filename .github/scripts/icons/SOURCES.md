@@ -15,4 +15,4 @@ Drawn into the README artwork by `theme.py` (the toolbox, the link buttons, and 
 
 ## Project icons (`projects/`)
 
-The featured projects' own icons, copied from their repos: `catalogie.svg` (tracking-application, `client/brand/catalogie-mark.svg`), `rupeeradar.png` (p2p-lkr-widget-app, `play/icon-512.png`, resized to 144 px), `telegram-mcp.svg` (telegram-mcp, `docs/icon.svg`) and `kv.svg` (key-vault-for-llm, `docs/images/logo.svg`).
+The featured projects' own icons, copied from their repos: `catalogie.svg` (tracking-application, `client/brand/catalogie-mark.svg`), `rupeeradar.png` (p2p-lkr-widget-app, `play/icon-512.png`, resized to 144 px), `mergio.svg` (mergio, `assets/brand/mergio-icon.svg`) and `kv.svg` (key-vault-for-llm, `docs/images/logo.svg`).
