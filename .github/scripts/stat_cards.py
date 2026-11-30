@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 import sys
 import urllib.request
 from collections import Counter
@@ -60,12 +61,24 @@ YEAR_QUERY = '''query($login: String!, $from: DateTime!, $to: DateTime!) { user(
 
 def profile_views(user):
     # komarev only counts requests from GitHub's image proxy, so reading it here doesn't add a view.
+    # It sometimes times out; try a few times, then keep the number the card already shows rather than a dash.
+    for attempt in range(3):
+        try:
+            nums = re.findall(r'>([\d,]+)<', get(f'https://komarev.com/ghpvc/?username={user}'))
+            if nums:
+                return int(nums[-1].replace(',', ''))
+        except Exception as e:
+            print(f'::warning::profile views (try {attempt + 1}): {e}')
+        time.sleep(5 * (attempt + 1))
     try:
-        nums = re.findall(r'>([\d,]+)<', get(f'https://komarev.com/ghpvc/?username={user}'))
-        return int(nums[-1].replace(',', '')) if nums else None
+        card = get(f'https://raw.githubusercontent.com/{user}/{user}/output/stats-player.svg')
+        last = re.search(r'([\d,]+) profile views', card)
+        if last:
+            print('::warning::profile views: using the last number shown')
+            return int(last.group(1).replace(',', ''))
     except Exception as e:
-        print(f'::warning::profile views: {e}')
-        return None
+        print(f'::warning::profile views (last shown): {e}')
+    return None
 
 
 def collect(login):
