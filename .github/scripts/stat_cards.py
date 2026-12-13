@@ -12,6 +12,7 @@ import os
 import re
 import time
 import sys
+import urllib.parse
 import urllib.request
 from collections import Counter
 
@@ -54,9 +55,18 @@ USER_QUERY = '''query($login: String!) { user(login: $login) {
 
 YEAR_QUERY = '''query($login: String!, $from: DateTime!, $to: DateTime!) { user(login: $login) {
   contributionsCollection(from: $from, to: $to) {
+    totalRepositoryContributions
     contributionCalendar { weeks { contributionDays { date contributionCount } } }
   }
 } }'''
+
+
+def search_count(login, kind, year):
+    """How many pull requests or issues I opened in a year, private repos included."""
+    q = urllib.parse.quote(f'author:{login} type:{kind} created:{year}-01-01..{year}-12-31')
+    res = get(f'https://api.github.com/search/issues?per_page=1&q={q}',
+              headers={'Authorization': f"Bearer {os.environ['GITHUB_TOKEN']}", 'Accept': 'application/vnd.github+json'})
+    return json.loads(res)['total_count']
 
 
 def profile_views(user):
@@ -83,10 +93,13 @@ def profile_views(user):
 
 def collect(login):
     u = gql(USER_QUERY, login=login)['user']
-    days = {}
+    days, per_year = {}, {}
     for year in u['contributionsCollection']['contributionYears']:
         c = gql(YEAR_QUERY, login=login, **{'from': f'{year}-01-01T00:00:00Z', 'to': f'{year}-12-31T23:59:59Z'})
         cc = c['user']['contributionsCollection']
+        # The contribution totals leave out private repos, so PRs and issues per year come from search.
+        per_year[year] = {'prs': search_count(login, 'pr', year), 'issues': search_count(login, 'issue', year),
+                          'repos': cc['totalRepositoryContributions']}
         for week in cc['contributionCalendar']['weeks']:
             for d in week['contributionDays']:
                 days[dt.date.fromisoformat(d['date'])] = d['contributionCount']
@@ -137,7 +150,33 @@ def collect(login):
         'longest': longest, 'longest_range': best,
         'langs': [(name, size, lang_color[name]) for name, size in langs.most_common()],
         'repos_per_lang': repos_per_lang,
+        'days': days, 'per_year': per_year,
     }
+
+
+def stats_json(s, login):
+    """The same numbers as the cards, as data, for my portfolio's GitHub section
+    (it reads output/stats.json when the site is built). One calendar per year,
+    counts from 1 January up to today."""
+    years = {}
+    for year in sorted({d.year for d in s['days']}):
+        ds = sorted(d for d in s['days'] if d.year == year)
+        years[str(year)] = {
+            'total': sum(s['days'][d] for d in ds),
+            **s['per_year'].get(year, {'prs': 0, 'issues': 0, 'repos': 0}),
+            'start': ds[0].isoformat(),
+            'days': [s['days'][d] for d in ds],
+        }
+    data = {
+        'login': login,
+        'since': s['joined'].isoformat(),
+        'updated': s['today'].isoformat(),
+        'totals': {k: s[k] for k in ('total', 'repos', 'stars', 'prs', 'issues', 'views', 'followers', 'contributed')},
+        'streaks': {'current': s['current'], 'longest': s['longest']},
+        'years': years,
+    }
+    data['totals']['contributions'] = data['totals'].pop('total')
+    return json.dumps(data, separators=(',', ':'))
 
 
 # ───────────────────────────── helpers ─────────────────────────────
@@ -316,11 +355,12 @@ def main():
     cards = {
         'stats-player.svg': player(s),
         'stats-streak-languages.svg': streak_and_languages(s),
+        'stats.json': stats_json(s, login),
     }
     for name, text in cards.items():
         with open(os.path.join(out, name), 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
-    print({k: v for k, v in s.items() if k not in ('months', 'langs')})
+    print({k: v for k, v in s.items() if k not in ('months', 'langs', 'days', 'per_year')})
 
 
 if __name__ == '__main__':
