@@ -550,7 +550,7 @@ def footer():
 {title('Thanks For Playing!', cx, 110, 32, anchor='middle')}
 <text x="{cont_x:.0f}" y="152" font-family="{MONO}" font-size="20" font-weight="800" fill="{BUTTER[0]}">Continue?</text>{digits}
 <text x="{cx}" y="188" font-family="{SANS}" font-size="16" font-weight="600" fill="{TEXT_SOFT}" text-anchor="middle">Visit my site to see what I'm building lately</text>
-<text x="{cx}" y="220" font-family="{MONO}" font-size="14" fill="{PEACH[1]}" text-anchor="middle">ruchiraedirisinghe.vercel.app<tspan class="caret" fill="{TEXT}">_</tspan></text>
+<text x="{cx}" y="220" font-family="{MONO}" font-size="14" fill="{PEACH[1]}" text-anchor="middle">ruchiraedirisinghe.com<tspan class="caret" fill="{TEXT}">_</tspan></text>
 <text class="coin" x="{bx:.0f}" y="236" font-family="{MONO}" font-size="11" font-weight="800" letter-spacing=".5" fill="{BUTTER[1]}" text-anchor="middle">Insert Coin</text>
 <text x="{jx:.0f}" y="236" font-family="{MONO}" font-size="11" font-weight="800" letter-spacing=".5" fill="{TEXT_DIM}" text-anchor="middle">Player 2?</text>'''
     return svg(W, H + PAD, "Thanks for playing! Visit my website to see what I'm building lately.", body, style)

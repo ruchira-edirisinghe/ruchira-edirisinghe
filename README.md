@@ -13,7 +13,7 @@
 
 <p><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-<p><a href="https://ruchiraedirisinghe.vercel.app/"><img src="assets/btn-portfolio.svg" width="22%" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/ruchiraedirisinghe/"><img src="assets/btn-linkedin.svg" width="22%" alt="LinkedIn" /></a><a href="https://www.instagram.com/ruchii_zzz/"><img src="assets/btn-instagram.svg" width="22%" alt="Instagram" /></a><a href="mailto:ruchiraedirisinghe0@gmail.com"><img src="assets/btn-email.svg" width="22%" alt="Email" /></a></p>
+<p><a href="https://ruchiraedirisinghe.com/"><img src="assets/btn-portfolio.svg" width="22%" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/ruchiraedirisinghe/"><img src="assets/btn-linkedin.svg" width="22%" alt="LinkedIn" /></a><a href="https://www.instagram.com/ruchii_zzz/"><img src="assets/btn-instagram.svg" width="22%" alt="Instagram" /></a><a href="mailto:ruchiraedirisinghe0@gmail.com"><img src="assets/btn-email.svg" width="22%" alt="Email" /></a></p>
 
 <p><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -39,7 +39,7 @@
 
 <p><img src="https://raw.githubusercontent.com/ruchira-edirisinghe/ruchira-edirisinghe/output/snake.svg" width="88%" alt="A snake eating my contribution graph" /></p>
 
-<p><a href="https://ruchiraedirisinghe.vercel.app/"><img src="assets/footer.svg" width="88%" alt="Thanks for playing! Visit my website to see what I am building lately." /></a></p>
+<p><a href="https://ruchiraedirisinghe.com/"><img src="assets/footer.svg" width="88%" alt="Thanks for playing! Visit my website to see what I am building lately." /></a></p>
 
 <!-- invisible counter that records profile views; the stats above read its total -->
 <img src="https://komarev.com/ghpvc/?username=ruchira-edirisinghe&style=pixel" alt="" />
